@@ -1,8 +1,3 @@
--- Zoológico — população completa (dados fictícios)
--- Executar uma única vez após o DDL original, com tabelas vazias
--- e sequências SERIAL ainda iniciando em 1.
--- Os CPFs, registros profissionais e contatos são fictícios.
-
 BEGIN;
 
 -- pessoa (180 registros)

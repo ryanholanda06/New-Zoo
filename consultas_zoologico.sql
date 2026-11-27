@@ -1,6 +1,3 @@
--- Zoológico — Consultas SQL (PostgreSQL)
--- Executar uma consulta por vez no Query Tool.
-
 -- 1. Recuperar o nome popular, o nome científico e a quantidade de animais de cada espécie, em ordem decrescente de quantidade.
 SELECT e.nome_popular, e.nome_cientifico, COUNT(a.id_animal) AS quantidade_animais
 FROM especie e LEFT JOIN animal a ON e.id_especie = a.id_especie
