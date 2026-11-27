@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/pages/impressao/style.css">
+    <title>Gráfica</title>
+</head>
+
+<body>
+    <div id="header"></div>
+    <h1>Página para solicitar impressão</h1>
+    <script src="/components/header/header.js"></script>
+
+    <label for="livro">Escolha um Livro:</label>
+    <select id="livro">
+        <option value="">Selecione um livro</option>
+    </select>
+    <br><br>
+
+    <label for="grafica">Escolha uma Gráfica:</label>
+    <select id="grafica">
+        <option value="">Selecione uma gráfica</option>
+    </select>
+    <br><br>
+
+    Número de cópias
+    <input class="input-class" id="input-copias" />
+    <br><br>
+
+    Data (YYYY-MM-DD)
+    <input class="input-class" id="input-data" />
+    <br><br>
+
+    <button onclick="enviarParaImpressao()">Enviar para Impressão</button>
+    <script src="/pages/impressao/script.js"></script>
+</body>
+
+</html>
