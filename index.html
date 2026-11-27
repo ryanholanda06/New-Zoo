@@ -3,10 +3,154 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Redirecionando...</title>
-    <script>
-        // Redireciona imediatamente para "nova-pagina.html"
-        window.location.href = "/pages/home/home.html";
-    </script>
+    <title>Gerenciador de Gráfica</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background-color: #f4f4f9; color: #333; }
+        h1, h2 { color: #2c3e50; }
+        .card { background: white; padding: 20px; border-radius: 8px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        input, button { padding: 8px 12px; margin: 5px 0; border: 1px solid #ccc; border-radius: 4px; }
+        button { background-color: #3498db; color: white; cursor: pointer; border: none; }
+        button:hover { background-color: #2980b9; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th { background-color: #eaeaea; }
+    </style>
 </head>
+<body>
+
+    <h1>📚 Painel de Controle da Gráfica</h1>
+
+
+    <div class="card">
+        <h2>Listar Livros</h2>
+        <div>
+            <input type="text" id="filtroRg" placeholder="RG do Autor">
+            <input type="text" id="filtroEditora" placeholder="ID da Editora">
+            <input type="text" id="filtroIsbn" placeholder="ISBN do Livro">
+            <button onclick="carregarLivros()">Buscar / Filtrar</button>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>ISBN</th>
+                    <th>Título</th>
+                    <th>Autor</th>
+                    <th>Editora</th>
+                </tr>
+            </thead>
+            <tbody id="tabelaLivros">
+
+            </tbody>
+        </table>
+    </div>
+
+
+    <div class="card">
+        <h2>Nova Solicitação de Impressão</h2>
+        <form id="formImpressao">
+            <input type="text" id="isbn" placeholder="ISBN do Livro" required><br>
+            <input type="number" id="graficaId" placeholder="ID da Gráfica (ex: 1)" required><br>
+            <input type="number" id="copias" placeholder="Quantidade de Cópias" required><br>
+            <input type="date" id="dataEntrega" required><br>
+            <button type="submit">Solicitar Impressão</button>
+        </form>
+    </div>
+
+
+    <div class="card">
+        <h2>Alertas de Impressões Concluídas</h2>
+        <button onclick="carregarImpressos()">Atualizar Alertas</button>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Livro</th>
+                    <th>Gráfica</th>
+                    <th>Cópias</th>
+                    <th>Data Entrega</th>
+                </tr>
+            </thead>
+            <tbody id="tabelaImpressos">
+                
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        const API_URL = 'http://127.0.0.1:5000';
+
+        // Buscar Livros com filtros
+        async function carregarLivros() {
+            const rg = document.getElementById('filtroRg').value;
+            const editora = document.getElementById('filtroEditora').value;
+            const isbn = document.getElementById('filtroIsbn').value;
+
+            const params = new URLSearchParams({ rg, editora, isbn });
+            const res = await fetch(`${API_URL}/livros?${params}`);
+            const livros = await res.json();
+
+            const tbody = document.getElementById('tabelaLivros');
+            tbody.innerHTML = '';
+            livros.forEach(l => {
+                tbody.innerHTML += `
+                    <tr>
+                        <td>${l.isbn}</td>
+                        <td>${l.titulo}</td>
+                        <td>${l.autor || 'N/A'}</td>
+                        <td>${l.editora || 'N/A'}</td>
+                    </tr>
+                `;
+            });
+        }
+
+        // Criar Impressão (POST)
+        document.getElementById('formImpressao').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const dados = {
+                isbn: document.getElementById('isbn').value,
+                grafica_id: parseInt(document.getElementById('graficaId').value),
+                copias: parseInt(document.getElementById('copias').value),
+                data_entrega: document.getElementById('dataEntrega').value
+            };
+
+            const res = await fetch(`${API_URL}/impressos`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(dados)
+            });
+
+            if (res.ok) {
+                alert('Impressão requisitada com sucesso!');
+                document.getElementById('formImpressao').reset();
+                carregarImpressos();
+            } else {
+                alert('Erro ao solicitar impressão.');
+            }
+        });
+
+        // Buscar Impressões Prontas
+        async function carregarImpressos() {
+            const res = await fetch(`${API_URL}/impressos`);
+            const impressos = await res.json();
+
+            const tbody = document.getElementById('tabelaImpressos');
+            tbody.innerHTML = '';
+            impressos.forEach(i => {
+                tbody.innerHTML += `
+                    <tr>
+                        <td>${i.id}</td>
+                        <td>${i.titulo}</td>
+                        <td>${i.grafica}</td>
+                        <td>${i.copias}</td>
+                        <td>${i.data_entrega}</td>
+                    </tr>
+                `;
+            });
+        }
+
+        // Carregar dados automaticamente ao abrir a página
+        carregarLivros();
+        carregarImpressos();
+    </script>
+</body>
 </html>
