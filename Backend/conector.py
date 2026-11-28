@@ -5,9 +5,9 @@ class Database:
     def __init__(self):
         self.host = "127.0.0.1"
         self.port = "5432"
-        self.database = "tutorial"
+        self.database = "zoologico"
         self.user = "postgres"
-        self.password = "SUA_SENHA_AQUI"
+        self.password = "Senha123@"
 
     def get_connection(self):
         return psycopg2.connect(
@@ -20,17 +20,40 @@ class Database:
 
     def execute_select(self, query, params=None):
         conn = self.get_connection()
-        cursor = conn.cursor(cursor_factory=RealDictCursor)
-        cursor.execute(query, params or ())
-        res = cursor.fetchall()
-        cursor.close()
-        conn.close()
-        return res
+        try:
+            with conn.cursor(cursor_factory=RealDictCursor) as cursor:
+                cursor.execute(query, params or ())
+                return cursor.fetchall()
+        finally:
+            conn.close()
 
     def execute_statement(self, query, params=None):
         conn = self.get_connection()
-        cursor = conn.cursor()
-        cursor.execute(query, params or ())
-        conn.commit()
-        cursor.close()
-        conn.close()
+        try:
+            with conn:
+                with conn.cursor() as cursor:
+                    cursor.execute(query, params or ())
+        finally:
+            conn.close()
+
+    def execute_returning(self, query, params=None):
+
+        conn = self.get_connection()
+
+        try:
+
+            with conn:
+
+                with conn.cursor(
+                    cursor_factory=RealDictCursor
+                ) as cursor:
+
+                    cursor.execute(query, params or ())
+
+                    resultado = cursor.fetchone()
+
+            return resultado
+
+        finally:
+
+            conn.close()
