@@ -21,7 +21,6 @@ Instale os seguintes programas antes de iniciar:
 - [pgAdmin 4](https://www.pgadmin.org/download/) (opcional, caso utilize o terminal `psql`).
 - Um navegador web atualizado.
 
-O VS Code pode ser utilizado para editar os arquivos e abrir os terminais, mas não é obrigatório.
 
 ## 3. Obter o projeto
 
@@ -84,8 +83,6 @@ self.password = "SUA_SENHA_DO_POSTGRESQL"
 
 Substitua `SUA_SENHA_DO_POSTGRESQL` pela senha do usuário do PostgreSQL instalado em seu computador. Caso utilize outro usuário ou porta, ajuste os respectivos campos.
 
-A senha do PostgreSQL é diferente das senhas das contas de demonstração do zoológico. Não publique credenciais reais no GitHub.
-
 ## 6. Instalar as dependências e executar o backend
 
 Abra o **primeiro terminal** na raiz do projeto.
@@ -145,8 +142,6 @@ Abra no navegador:
 
 Utilize `127.0.0.1` nos dois serviços. O backend permite requisições do frontend nas origens `http://127.0.0.1:8000` e `http://127.0.0.1:5500` (alternativa com Live Server). Não abra o HTML diretamente pelo sistema de arquivos (`file://`) nem misture `localhost` com `127.0.0.1`, pois a autenticação utiliza cookies de sessão e CORS.
 
-As imagens utilizadas na interface estão em `Frontend/assets/`. Quando presentes após a clonagem, não é necessário baixá-las novamente.
-
 ## 8. Contas de demonstração
 
 Clique em **Entrar** na página inicial e utilize um dos seguintes usuários fictícios, incluídos na população do banco:
@@ -169,7 +164,6 @@ Digite o CPF com 11 dígitos. O sistema identifica o perfil automaticamente apó
 | Biólogo | Rotinas de animais e recintos; consulta, cadastro e alteração de dietas por espécie; consulta de capacidade, cronograma, animais, recintos e avaliações. |
 | Veterinário | Agendamento e conclusão de atendimentos; doenças e tratamentos; gestão de dietas; carga de trabalho; alocação e supervisão de recintos; rotinas e relatórios administrativos. |
 
-A compra de ingressos permite selecionar atividades de uma mesma data sem conflitos de horário. A inteira custa R$ 40,00 e a meia R$ 20,00 por ingresso/pacote, independentemente da quantidade de atividades selecionadas. As avaliações são permitidas após a participação na atividade, conforme as regras do backend.
 
 ## 10. Verificação do funcionamento
 
@@ -193,8 +187,6 @@ curl -i -b cookies.txt http://127.0.0.1:5000/cronograma
 curl -i -b cookies.txt http://127.0.0.1:5000/meus-ingressos
 curl -i -b cookies.txt -X POST http://127.0.0.1:5000/logout
 ```
-
-As requisições devem retornar HTTP 200 quando executadas com sucesso. O arquivo `cookies.txt` é temporário e não deve ser publicado. O frontend também possui um teste opcional com API simulada em `Frontend/tests/test_frontend.py`; consulte as instruções de testes em `Frontend/README.md`. Esse teste não substitui a validação com PostgreSQL real.
 
 ## 11. Estrutura do repositório
 
@@ -242,4 +234,3 @@ Para encerrar a aplicação, pressione `Ctrl+C` nos dois terminais. O PostgreSQL
 
 [Protótipo New-Zoo no Figma](https://www.figma.com/design/iu20YAEcczFBoFe9JzI1KO/New-Zoo)
 
-O sistema é destinado à execução local e à demonstração acadêmica. As senhas de exemplo, a configuração de conexão e o modo de depuração do Flask não são adequados para implantação em produção. O login usa CPF, e não e-mail. Os registros de rotina representam a última operação, e a quantidade de entradas não equivale à ocupação instantânea do zoológico.

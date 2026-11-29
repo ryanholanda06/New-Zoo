@@ -7,7 +7,7 @@ class Database:
         self.port = "5432"
         self.database = "zoologico"
         self.user = "postgres"
-        self.password = "Senha123@"
+        self.password = "12345678"
 
     def get_connection(self):
         return psycopg2.connect(
