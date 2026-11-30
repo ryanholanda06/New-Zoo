@@ -1,7 +1,5 @@
 # New Zoo — Sistema de gerenciamento de zoológico
 
-Projeto acadêmico da disciplina de Banco de Dados I. O sistema permite gerenciar visitas, ingressos, atrações, animais, recintos, dietas, funcionários e atendimentos veterinários. A aplicação possui quatro perfis de acesso: visitante, funcionário, biólogo e veterinário.
-
 ## 1. Tecnologias utilizadas
 
 - **Banco de dados:** PostgreSQL e SQL.
