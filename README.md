@@ -27,8 +27,8 @@ Instale os seguintes programas antes de iniciar:
 Abra um terminal e execute:
 
 ```bash
-git clone https://github.com/ryanholanda06/zoologico-backend.git
-cd zoologico-backend
+git clone https://github.com/ryanholanda06/New-Zoo.git
+cd New-Zoo
 ```
 
 Caso já tenha clonado o repositório, utilize sua cópia local atualizada, sem sobrescrever alterações ainda não salvas.
